@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Pagos{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Pagos</h1>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5>Registrar pago</h5>
+
+    <form id="paymentForm" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Deuda</label>
+        <select id="debt_id" class="form-select" required>
+          <option value="">Selecciona una deuda</option>
+        </select>
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Fecha</label>
+        <input type="date" id="payment_date" class="form-control" required />
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Monto</label>
+        <input type="number" step="0.01" id="amount" class="form-control" required />
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Método de pago</label>
+        <select id="payment_method_id" class="form-select">
+          <option value="">Selecciona método</option>
+        </select>
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Referencia</label>
+        <input type="text" id="reference" class="form-control" placeholder="OP-001" />
+      </div>
+
+      <div class="col-md-12">
+        <label class="form-label">Notas</label>
+        <input type="text" id="notes" class="form-control" placeholder="Observación del pago" />
+      </div>
+
+      <div class="col-md-12">
+        <button class="btn btn-primary" type="submit">Guardar pago</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="mb-0">Pagos registrados</h5>
+      <button class="btn btn-outline-secondary btn-sm" id="refreshPaymentsBtn">Actualizar</button>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Deuda</th>
+          <th>Cliente</th>
+          <th>Concepto</th>
+          <th>Fecha</th>
+          <th>Monto</th>
+          <th>Método</th>
+          <th>Referencia</th>
+        </tr>
+      </thead>
+      <tbody id="paymentsTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5>Detalle de la deuda seleccionada</h5>
+    <div id="selectedDebtInfo" class="text-muted">Selecciona una deuda para ver su historial.</div>
+
+    <div class="table-responsive mt-3">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID Pago</th>
+            <th>Fecha</th>
+            <th>Monto</th>
+            <th>Método</th>
+            <th>Referencia</th>
+          </tr>
+        </thead>
+        <tbody id="debtPaymentsTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/payments.js"></script>
+{% endblock %}

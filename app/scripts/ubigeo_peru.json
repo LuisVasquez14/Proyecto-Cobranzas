@@ -1,0 +1,39 @@
+[
+  {
+    "code": "15",
+    "name": "LIMA",
+    "provinces": [
+      {
+        "code": "1501",
+        "name": "LIMA",
+        "districts": [
+          { "code": "150101", "name": "LIMA" },
+          { "code": "150102", "name": "ANCON" },
+          { "code": "150103", "name": "ATE" },
+          { "code": "150104", "name": "BARRANCO" }
+        ]
+      },
+      {
+        "code": "1502",
+        "name": "BARRANCA",
+        "districts": [
+          { "code": "150201", "name": "BARRANCA" }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "04",
+    "name": "AREQUIPA",
+    "provinces": [
+      {
+        "code": "0401",
+        "name": "AREQUIPA",
+        "districts": [
+          { "code": "040101", "name": "AREQUIPA" },
+          { "code": "040102", "name": "ALTO SELVA ALEGRE" }
+        ]
+      }
+    ]
+  }
+]
