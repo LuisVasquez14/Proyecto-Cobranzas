@@ -8,9 +8,9 @@
 <div class="card shadow-sm mb-4">
   <div class="card-body">
     <h5>Registrar pago</h5>
-
     <form id="paymentForm" class="row g-3">
-      <div class="col-md-4">
+
+      <div class="col-md-5">
         <label class="form-label">Deuda</label>
         <select id="debt_id" class="form-select" required>
           <option value="">Selecciona una deuda</option>
@@ -24,77 +24,95 @@
 
       <div class="col-md-2">
         <label class="form-label">Monto</label>
-        <input type="number" step="0.01" id="amount" class="form-control" required />
+        <div class="input-group">
+          <span class="input-group-text" id="amountCurrencyPrefix">S/</span>
+          <input type="number" step="0.01" id="amount" class="form-control" required />
+        </div>
       </div>
 
-      <div class="col-md-2">
+      <div class="col-md-3">
         <label class="form-label">Método de pago</label>
         <select id="payment_method_id" class="form-select">
           <option value="">Selecciona método</option>
         </select>
       </div>
 
-      <div class="col-md-2">
+      <!-- Bloque cross-moneda: visible solo si deuda es en moneda extranjera -->
+      <div class="col-12 d-none" id="crossCurrencyBlock">
+        <div class="alert alert-info py-2 mb-0">
+          <div class="row align-items-start g-2">
+            <div class="col-md-4">
+              <label class="form-label mb-1"><strong>💱 Moneda de pago</strong></label>
+              <select id="payment_currency" class="form-select form-select-sm">
+                <option value="">—</option>
+              </select>
+            </div>
+            <div class="col-md-8">
+              <label class="form-label mb-1">Tipo de cambio (venta)</label>
+              <div id="tcInfo" class="form-text"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
         <label class="form-label">Referencia</label>
         <input type="text" id="reference" class="form-control" placeholder="OP-001" />
       </div>
 
-      <div class="col-md-12">
+      <div class="col-md-9">
         <label class="form-label">Notas</label>
         <input type="text" id="notes" class="form-control" placeholder="Observación del pago" />
       </div>
 
-      <div class="col-md-12">
+      <div class="col-12">
         <button class="btn btn-primary" type="submit">Guardar pago</button>
       </div>
     </form>
   </div>
 </div>
 
+<!-- Tabla general -->
 <div class="card shadow-sm mb-4">
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-3">
       <h5 class="mb-0">Pagos registrados</h5>
-      <button class="btn btn-outline-secondary btn-sm" id="refreshPaymentsBtn">Actualizar</button>
+      <button class="btn btn-outline-secondary btn-sm" id="refreshPaymentsBtn">🔄 Actualizar</button>
     </div>
-
-    <table class="table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Deuda</th>
-          <th>Cliente</th>
-          <th>Concepto</th>
-          <th>Fecha</th>
-          <th>Monto</th>
-          <th>Método</th>
-          <th>Referencia</th>
-        </tr>
-      </thead>
-      <tbody id="paymentsTable"></tbody>
-    </table>
+    <div class="table-responsive">
+      <table class="table table-sm">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th><th>Deuda</th><th>Cliente</th><th>Concepto</th>
+            <th>Fecha</th><th>Monto</th><th>Moneda pago</th>
+            <th>Método</th><th>Referencia</th><th>Notas</th>
+          </tr>
+        </thead>
+        <tbody id="paymentsTable"></tbody>
+      </table>
+    </div>
   </div>
 </div>
 
+<!-- Historial por deuda -->
 <div class="card shadow-sm">
   <div class="card-body">
     <h5>Detalle de la deuda seleccionada</h5>
-    <div id="selectedDebtInfo" class="text-muted">Selecciona una deuda para ver su historial.</div>
-
-    <div class="table-responsive mt-3">
+    <div id="selectedDebtInfo" class="text-muted mb-3">
+      Selecciona una deuda para ver su historial.
+    </div>
+    <div class="table-responsive">
       <table class="table">
-        <thead>
+        <thead class="table-light">
           <tr>
-            <th>ID Pago</th>
-            <th>Fecha</th>
-            <th>Monto</th>
-            <th>Método</th>
-            <th>Referencia</th>
+            <th>ID Pago</th><th>Fecha</th><th>Monto</th>
+            <th>Moneda pago</th><th>Método</th><th>Referencia</th><th>Notas</th>
           </tr>
         </thead>
         <tbody id="debtPaymentsTable"></tbody>
       </table>
     </div>
+    <div id="debtTotalPaid" class="mt-2 text-end text-muted"></div>
   </div>
 </div>
 {% endblock %}

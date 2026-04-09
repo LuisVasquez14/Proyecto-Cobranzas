@@ -11,12 +11,17 @@ class PaymentBase(BaseModel):
 
 class PaymentCreate(PaymentBase):
     payment_method_id: int | None = None
+    payment_currency: str | None = None   # si es None, se asume la moneda de la deuda
 
 
 class PaymentResponse(PaymentBase):
     id: int
     debt_id: int
     created_by: int
+    amount_received: float | None = None      # monto en la moneda que pagó el cliente
+    payment_currency: str | None = None       # moneda en que pagó
+    exchange_rate: float | None = None        # TC venta usado
+    debt_currency_code: str | None = None     # moneda de la deuda
     payment_method_id: int | None = None
     payment_method_name: str | None = None
     customer_name: str | None = None

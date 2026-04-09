@@ -9,26 +9,63 @@
   <div class="card-body">
     <h5>Nuevo cliente</h5>
     <form id="customerForm" class="row g-3">
-      <div class="col-md-6">
+
+      <!-- Tipo y número de documento -->
+      <div class="col-md-3">
+        <label class="form-label">Tipo documento</label>
+        <select id="document_type" class="form-select">
+          <option value="">Selecciona tipo doc</option>
+        </select>
+      </div>
+
+      <div class="col-md-5">
+        <label class="form-label">N° documento</label>
+        <div class="input-group">
+          <input type="text" id="document_number" class="form-control" placeholder="N° documento" />
+          <button type="button" id="consultarSunatBtn"
+            class="btn btn-outline-danger"
+            style="display:none"
+            onclick="consultarSunat()"
+            title="Autocompletar desde SUNAT/RENIEC">
+            🔍 Consultar SUNAT
+          </button>
+        </div>
+        <div class="d-flex align-items-center gap-2 mt-1">
+          <span id="sunatBadge" class="badge"></span>
+          <div id="sunatInfoBlock"></div>
+        </div>
+      </div>
+
+      <!-- Campos ocultos que se llenan desde la consulta SUNAT -->
+      <input type="hidden" id="sunat_estado" />
+      <input type="hidden" id="sunat_condicion" />
+      <input type="hidden" id="sunat_agente_retencion" />
+      <input type="hidden" id="sunat_agente_percepcion" />
+      <input type="hidden" id="sunat_buen_contribuyente" />
+      <input type="hidden" id="sunat_ubigeo" />
+
+      <!-- Datos personales -->
+      <div class="col-md-4">
+        <label class="form-label">Nombre completo / Razón social</label>
         <input type="text" id="full_name" class="form-control" placeholder="Nombre completo" required />
       </div>
+
       <div class="col-md-6">
-        <input type="text" id="business_name" class="form-control" placeholder="Empresa" required />
+        <label class="form-label">Empresa</label>
+        <input type="text" id="business_name" class="form-control" placeholder="Empresa" />
       </div>
+
       <div class="col-md-3">
-       <select id="document_type" class="form-select">
-        <option value="">Selecciona tipo doc</option>
-       </select>
+        <label class="form-label">Teléfono</label>
+        <input type="text" id="phone" class="form-control" placeholder="Teléfono" />
       </div>
+
       <div class="col-md-3">
-        <input type="text" id="document_number" class="form-control" placeholder="N° documento" required />
+        <label class="form-label">Email</label>
+        <input type="email" id="email" class="form-control" placeholder="Email" />
       </div>
-      <div class="col-md-3">
-        <input type="text" id="phone" class="form-control" placeholder="Teléfono" required/>
-      </div>
-      <div class="col-md-3">
-        <input type="email" id="email" class="form-control" placeholder="Email" required/>
-      </div>
+
+      <!-- Ubicación -->
       <div class="col-md-4">
         <label class="form-label">Departamento</label>
         <select id="department_id" class="form-select">
@@ -49,20 +86,22 @@
           <option value="">Seleccione</option>
         </select>
       </div>
+
       <div class="col-md-12">
-        <input type="text" id="address" class="form-control" placeholder="Dirección" required/>
+        <label class="form-label">Dirección</label>
+        <input type="text" id="address" class="form-control" placeholder="Dirección" />
       </div>
+
       <div class="col-md-12">
+        <label class="form-label">Notas</label>
         <textarea id="notes" class="form-control" placeholder="Notas"></textarea>
       </div>
+
       <div class="col-md-12 d-flex gap-2">
         <button id="saveCustomerBtn" class="btn btn-primary px-4" type="submit">
           Guardar cliente
         </button>
-
-        <button 
-          id="cancelEditBtn" 
-          type="button" 
+        <button id="cancelEditBtn" type="button"
           class="btn btn-outline-secondary d-none"
           onclick="cancelEditCustomer()">
           Cancelar
@@ -72,44 +111,43 @@
   </div>
 </div>
 
+<!-- Tabla -->
 <div class="card border-0 shadow-sm rounded-4">
   <div class="card-body">
     <h5>Lista de clientes</h5>
-    <table class="table align-middle">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Nombre</th>
-          <th>Tipo documento</th>
-          <th>Documento</th>
-          <th>Teléfono</th>
-          <th>Email</th>
-          <th class="text-center">Acciones</th>
-        </tr>
-      </thead>
-      <tbody id="customersTable"></tbody>
-    </table>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Tipo doc</th>
+            <th>Documento</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Ubicación</th>
+            <th>SUNAT</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="customersTable"></tbody>
+      </table>
+    </div>
   </div>
 </div>
 
-<!-- Modal confirmar eliminación -->
+<!-- Modal eliminar -->
 <div class="modal fade" id="deleteCustomerModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content border-0 shadow">
       <div class="modal-header">
         <h5 class="modal-title">Eliminar cliente</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
-      <div class="modal-body">
-        ¿Seguro que deseas eliminar este cliente?
-      </div>
+      <div class="modal-body">¿Seguro que deseas eliminar este cliente?</div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
-          Cancelar
-        </button>
-        <button type="button" class="btn btn-danger" id="confirmDeleteCustomerBtn">
-          Sí, eliminar
-        </button>
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteCustomerBtn">Sí, eliminar</button>
       </div>
     </div>
   </div>
@@ -119,17 +157,12 @@
 <div class="position-fixed top-0 end-0 p-3" style="z-index: 1080">
   <div id="appToast" class="toast align-items-center border-0 shadow" role="alert" aria-live="assertive" aria-atomic="true">
     <div class="d-flex">
-      <div id="appToastBody" class="toast-body">
-        Mensaje
-      </div>
-      <button type="button" class="btn-close btn-close-white me-2 m-auto d-none" id="appToastCloseBtn" data-bs-dismiss="toast" aria-label="Close"></button>
-      <button type="button" class="btn-close me-2 m-auto" id="appToastCloseBtnAlt" data-bs-dismiss="toast" aria-label="Close"></button>
+      <div id="appToastBody" class="toast-body">Mensaje</div>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
     </div>
   </div>
 </div>
 {% endblock %}
-
-
 
 {% block scripts %}
 <script src="/static/js/customers.js"></script>

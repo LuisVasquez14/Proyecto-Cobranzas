@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.core.deps import get_current_user
 from app.db.database import get_db
+from app.models.currency import Currency
 from app.models.customer import Customer
 from app.models.debt import Debt
 from app.models.debt_concept import DebtConcept
@@ -47,9 +48,10 @@ def latest_debts(
     current_user: User = Depends(get_current_user),
 ):
     rows = (
-        db.query(Debt, Customer, DebtConcept)
+        db.query(Debt, Customer, DebtConcept, Currency)
         .join(Customer, Customer.id == Debt.customer_id)
         .join(DebtConcept, DebtConcept.id == Debt.concept_id)
+        .outerjoin(Currency, Currency.id == Debt.currency_id)   # ← NUEVO
         .filter(Debt.company_id == current_user.company_id)
         .order_by(Debt.id.desc())
         .limit(5)
@@ -57,15 +59,13 @@ def latest_debts(
     )
 
     results = []
-
-    for debt, customer, concept in rows:
+    for debt, customer, concept, currency in rows:
         update_status(debt)
-
         results.append({
             "id": debt.id,
             "company_id": debt.company_id,
             "customer_id": debt.customer_id,
-            "customer_name": customer.full_name,
+            "customer_name": customer.full_name,        # ← nombre real
             "concept_id": debt.concept_id,
             "concept_name": concept.name,
             "issue_date": debt.issue_date,
@@ -75,6 +75,9 @@ def latest_debts(
             "status": debt.status,
             "notes": debt.notes,
             "created_at": debt.created_at,
+            "currency_id": currency.id if currency else None,
+            "currency_code": currency.code if currency else None,
+            "currency_symbol": currency.symbol if currency else None,
         })
 
     db.commit()

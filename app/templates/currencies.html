@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Monedas{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Maestro de Monedas</h1>
+
+<!-- Conversor de tipo de cambio -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5>Tipo de cambio en tiempo real</h5>
+    <div class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label">De</label>
+        <select id="fromCurrency" class="form-select">
+          <option value="">Cargando...</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">A</label>
+        <select id="toCurrency" class="form-select">
+          <option value="">Cargando...</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-outline-primary w-100" onclick="fetchExchangeRate()">
+          🔄 Consultar
+        </button>
+      </div>
+      <div class="col-md-4">
+        <div id="exchangeResult" class="alert alert-info mb-0 d-none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Formulario nueva moneda -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5>Nueva moneda</h5>
+    <form id="currencyForm" class="row g-3">
+      <div class="col-md-2">
+        <label class="form-label">Código <small class="text-muted">(ISO)</small></label>
+        <input type="text" id="currency_code" class="form-control text-uppercase" placeholder="USD" maxlength="10" required />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Nombre</label>
+        <input type="text" id="currency_name" class="form-control" placeholder="Dólar estadounidense" required />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Símbolo</label>
+        <input type="text" id="currency_symbol" class="form-control" placeholder="$" maxlength="10" required />
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="checkbox" id="currency_is_default" />
+          <label class="form-check-label" for="currency_is_default">Default</label>
+        </div>
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-primary w-100" type="submit">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Tabla de monedas -->
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="mb-0">Monedas registradas</h5>
+      <button class="btn btn-outline-secondary btn-sm" onclick="seedCurrencies()">
+        ⚡ Cargar PEN / USD / EUR
+      </button>
+    </div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Nombre</th>
+          <th>Símbolo</th>
+          <th>Default</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="currenciesTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal editar -->
+<div class="modal fade" id="editCurrencyModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Editar moneda</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit_currency_id" />
+        <div class="mb-3">
+          <label class="form-label">Nombre</label>
+          <input type="text" id="edit_currency_name" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Símbolo</label>
+          <input type="text" id="edit_currency_symbol" class="form-control" maxlength="10" required />
+        </div>
+        <div class="mb-3 form-check">
+          <input class="form-check-input" type="checkbox" id="edit_currency_is_default" />
+          <label class="form-check-label" for="edit_currency_is_default">Moneda por defecto</label>
+        </div>
+        <div class="mb-3 form-check">
+          <input class="form-check-input" type="checkbox" id="edit_currency_is_active" />
+          <label class="form-check-label" for="edit_currency_is_active">Activa</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="saveEditCurrencyBtn">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/currencies.js"></script>
+{% endblock %}

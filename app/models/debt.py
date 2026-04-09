@@ -14,6 +14,8 @@ class Debt(Base):
     company_id = Column(Integer, ForeignKey("companies.id"), nullable=False, index=True)
     customer_id = Column(Integer, ForeignKey("customers.id"), nullable=False, index=True)
     concept_id = Column(Integer, ForeignKey("debt_concepts.id"), nullable=False, index=True)
+    # ── NUEVO: moneda de la deuda ───────────────────────────────────────────
+    currency_id = Column(Integer, ForeignKey("currencies.id"), nullable=True, index=True)
 
     issue_date = Column(Date, nullable=False)
     due_date = Column(Date, nullable=False)
@@ -28,3 +30,5 @@ class Debt(Base):
     customer = relationship("Customer")
     company = relationship("Company")
     concept_rel = relationship("DebtConcept")
+    # ── NUEVO ───────────────────────────────────────────────────────────────
+    currency = relationship("Currency", back_populates="debts")
